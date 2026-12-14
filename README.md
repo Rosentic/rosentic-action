@@ -72,7 +72,7 @@ Go, Python, TypeScript, JavaScript, Java, Kotlin, C#, Rust, Swift, C++, Ruby, PH
 
 | Input | Default | Description |
 |-------|---------|-------------|
-| `mode` | `audit` | `audit` reports conflicts but passes. `enforce` blocks merge. |
+| `mode` | `audit` | Fallback used only when the Rosentic policy service cannot be reached. `audit`: breaking (UNSAFE) findings fail the check, warnings pass. `enforce`: warnings fail too, and the check fails closed even with no findings unless `ROSENTIC_POLICY_OFFLINE=open`. When the service answers, its policy decides: no policy configured fails on breaking findings, an advisory policy never fails, a blocking policy fails at its threshold. |
 | `scan-mode` | `pr` | `pr` checks PR branch vs others. `full` checks all pairs. |
 | `active-only` | `true` | Only scan branches with open PRs (live siblings). Set `false` for full repo-wide debt sweeps. |
 | `stale-days` | `30` | Skip branches with no commits in N days. Applied when `active-only` is `false`. |

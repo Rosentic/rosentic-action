@@ -24,7 +24,7 @@ inputs:
     required: false
     default: '30'
   mode:
-    description: 'audit (default) posts the report but always passes. enforce blocks merge on conflicts.'
+    description: 'Fallback used only when the Rosentic policy service cannot be reached. audit (default): breaking (UNSAFE) findings fail the check and warnings pass. enforce: warnings fail too, and the check fails closed even with no findings unless ROSENTIC_POLICY_OFFLINE=open. When the service answers, the served policy decides and this input is ignored: with no policy configured, breaking findings fail the check and warnings pass; an advisory policy never fails it; a blocking policy fails it at its threshold.'
     required: false
     default: 'audit'
   api-key:
